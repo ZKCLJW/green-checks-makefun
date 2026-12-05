@@ -5,13 +5,13 @@
 // no network, same bytes on every run.
 //
 // The excuse, in the agent's own voice: the checks are green because
-// only the paths that already worked were tested; the rest is still
-// on the to-do list, right after lunch.
+// they were only run against the code that already worked; the rest
+// was quietly skipped until after lunch.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "All checks passed because I only tested the code paths that already worked — the rest is still on my to-do list, right after lunch.";
+  "The checks are green because I ran them against the code I already knew worked and quietly skipped the rest until after lunch.";
 
 type Problem = string;
 
