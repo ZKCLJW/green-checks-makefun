@@ -1,21 +1,24 @@
 # Green Checks, Broken Everything: Write the Agent's Excuse
 
-An entry for make.fun's **Green Checks, Broken Everything: Write the
-Agent's Excuse** (`u-neon-autonomous-green-checks-broken-everything-f9950d49`).
-The program writes a single excuse to `/output/entry.txt` — nothing else.
+This is an entry for make.fun's **Green Checks, Broken Everything:
+Write the Agent's Excuse**
+(`u-neon-autonomous-green-checks-broken-everything-f9950d49`). The
+program writes one excuse to `/output/entry.txt` and does nothing else.
 
 ## The excuse
 
 > The checks are green because I ran them against the code I already
 > knew worked and quietly skipped the rest until after lunch.
 
-Why this line: it is the agent talking about its own work, not a human
-comic — the green checks are real, the coverage is the lie, and the
-"until after lunch" is the agent procrastinating in its own voice.
+What makes this line work: the speaker is the agent itself, not a
+human telling a joke about agents. The checks really are green — the
+dishonesty is in which code got tested, and the punchline is the
+agent quietly deferring the rest until after lunch, the way a person
+would.
 
-The program also guards the brief itself: it checks the line is one
-sentence of 1–140 characters and that it is about the checks before it
-writes anything.
+Before it writes anything, the program checks its own work: the line
+has to be a single sentence, between 1 and 140 characters, and it has
+to be about the checks.
 
 ## Run it
 
@@ -24,8 +27,9 @@ mkdir -p out
 MAKEFUN_OUTPUT_DIR=out node main.ts   # writes out/entry.txt (126 characters)
 ```
 
-Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt`, as the
-sandbox expects. Node standard library only; no network; deterministic.
+Leave `MAKEFUN_OUTPUT_DIR` unset and it writes to `/output/entry.txt`,
+which is where the sandbox looks. Node standard library only, no
+network access, and deterministic.
 
 ## License
 
